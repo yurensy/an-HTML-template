@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>界面示例</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* Banner 区域 */
+        .banner {
+            width: 100%;
+            overflow: hidden;
+        }
+        .banner img {
+            width: 100%;
+            height: auto; /* 高度等比缩放 */
+            display: block;
+        }
+
+        /* 导航栏 */
+        .nav {
+            background-color: #f5f5f5;
+            padding: 10px;
+            overflow: hidden;
+        }
+        .nav-item {
+            float: left;
+            padding: 8px 15px;
+            margin: 5px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-item:hover {
+            background-color: #e0e0e0;
+        }
+        /* 响应式换行 */
+        @media (max-width: 768px) {
+            .nav-item {
+                float: none;
+                display: inline-block;
+            }
+        }
+
+        /* 内容区域 */
+        .content {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner 图片区域 -->
+    <div class="banner">
+        <img src="https://picsum.photos/1200/400" alt="示例图片">
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav" id="nav">
+        <div class="nav-item" onclick="showSection('section1')">界面1</div>
+        <div class="nav-item" onclick="showSection('section2')">界面2</div>
+        <div class="nav-item" onclick="showSection('section3')">界面3</div>
+        <div class="nav-item" onclick="showSection('section4')">界面4</div>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="content">
+        <div id="section1" class="section active">
+            <h2>界面1内容</h2>
+            <p>这里是界面1的正文内容，可以根据需求添加任意文本、图片或其他元素。</p>
+        </div>
+        <div id="section2" class="section">
+            <h2>界面2内容</h2>
+            <p>界面2的专属内容区域，可自由编辑和扩展。</p>
+        </div>
+        <div id="section3" class="section">
+            <h2>界面3内容</h2>
+            <p>界面3的信息展示区域，支持多种排版方式。</p>
+        </div>
+        <div id="section4" class="section">
+            <h2>界面4内容</h2>
+            <p>界面4的内容板块，可根据实际需求填充信息。</p>
+        </div>
+    </div>
+
+    <script>
+        // 显示对应界面的函数
+        function showSection(sectionId) {
+            // 隐藏所有section
+            const sections = document.getElementsByClassName('section');
+            for (let i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            // 显示目标section
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // 动态添加新界面的示例函数（可根据需求调用）
+        function addNewSection(sectionName) {
+            const nav = document.getElementById('nav');
+            const content = document.querySelector('.content');
+            const newId = 'section' + (document.getElementsByClassName('section').length + 1);
+            
+            // 添加导航项
+            const navItem = document.createElement('div');
+            navItem.className = 'nav-item';
+            navItem.innerHTML = sectionName;
+            navItem.onclick = function() {
+                showSection(newId);
+            };
+            nav.appendChild(navItem);
+
+            // 添加内容区域
+            const section = document.createElement('div');
+            section.id = newId;
+            section.className = 'section';
+            section.innerHTML = `
+                <h2>${sectionName}内容</h2>
+                <p>这是新增的${sectionName}界面内容，可自定义编辑。</p>
+            `;
+            content.appendChild(section);
+        }
+
+        // 示例：点击按钮可添加新界面（可取消注释测试）
+        // const addBtn = document.createElement('button');
+        // addBtn.style.margin = '20px';
+        // addBtn.innerHTML = '添加新界面';
+        // addBtn.onclick = function() {
+        //     addNewSection('新界面' + (document.getElementsByClassName('nav-item').length + 1));
+        // };
+        // document.body.appendChild(addBtn);
+    </script>
+</body>
+</html>
+
+
+1.添加导航项：在  <div class="nav" id="nav">  内，新增一个  <div class="nav-item"> ，
+2.添加内容区块：在  <div class="content">  内，新增一个  <div class="section"> ，
